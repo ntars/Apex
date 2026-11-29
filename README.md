@@ -715,3 +715,14 @@ Copyright (c) 2024–2026 星玖工作室 Ntarstudio
 ---
 
 Ntarstudio（星玖工作室）· <https://www.ntars.cn/>
+
+---
+
+## 相关文件
+
+- 许可分层路由（逐路径判定 MIT / Apache-2.0）：[`LICENSING.md`](./LICENSING.md)
+- 第三方组件与素材披露：[`NOTICE`](./NOTICE)
+- MIT 全文：[`LICENSE`](./LICENSE)
+- Apache-2.0 全文：[`LICENSE-Apache-2.0.txt`](./LICENSE-Apache-2.0.txt)
+- 英文版：[`README_EN.md`](./README_EN.md)
+- 其余语言版本：[`README_JA.md`](./README_JA.md)、[`README_KO.md`](./README_KO.md)、[`README_FR.md`](./README_FR.md)、[`README_ES.md`](./README_ES.md)、[`README_RU.md`](./README_RU.md)、[`README_AR.md`](./README_AR.md)

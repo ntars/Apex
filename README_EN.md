@@ -707,3 +707,13 @@ Every third-party component and asset used by this project is disclosed item by 
 ---
 
 Ntarstudio · <https://www.ntars.cn/>
+---
+
+## Related Files
+
+- Licence layering and per-path routing (MIT / Apache-2.0): [`LICENSING.md`](./LICENSING.md)
+- Third-party components and asset disclosure: [`NOTICE`](./NOTICE)
+- MIT full text: [`LICENSE`](./LICENSE)
+- Apache-2.0 full text: [`LICENSE-Apache-2.0.txt`](./LICENSE-Apache-2.0.txt)
+- Chinese version: [`README.md`](./README.md)
+- Other languages: [`README_JA.md`](./README_JA.md), [`README_KO.md`](./README_KO.md), [`README_FR.md`](./README_FR.md), [`README_ES.md`](./README_ES.md), [`README_RU.md`](./README_RU.md), [`README_AR.md`](./README_AR.md)
