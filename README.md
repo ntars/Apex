@@ -552,7 +552,7 @@ python3 -m http.server 8000
 
 ## 十一、目录结构
 
-```
+```text
 Apex/
 ├── index.html                 # 结构 + 元信息 + 四段内联脚本
 ├── manifest.json              # PWA 清单

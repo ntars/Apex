@@ -548,7 +548,7 @@ There is no API. Script responsibilities are in 5.5. Load order is fixed: `secur
 
 ## 11. Repository Layout
 
-```
+```text
 Apex/
 ├── index.html                 # Structure + metadata + four inline scripts
 ├── manifest.json              # PWA manifest
