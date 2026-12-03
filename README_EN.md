@@ -170,13 +170,13 @@ One specification per file, independent and read on demand. A zero-dependency CL
 
 **Why it is worth a look**: it turns conventions — which 20 chapters a README needs, how a repository is named, how the description and topics are set — into checkable files and commands. The documentation alignment of the fifteen repositories used it as the single baseline.
 
-#### NovaKit · Skeleton stage
+#### NovaKit · M7 / ALL_CARDS_DONE
 
 | | |
 |---|---|
 | What it is | The first batch of utilities for a newly installed computer: file, image, text and system tools in one offline suite, with no network and no account |
 | Stack | Rust (edition 2024) · Tauri 2 |
-| Status | Skeleton stage: the project and the list of 36 tools are fixed, business code is being written, no release |
+| Status | M7 / ALL_CARDS_DONE: `cargo xtask ci` 12/12 green; 35 openItems remain in `docs/STATE.json`; no release |
 | Platform | macOS first; Windows / Linux planned |
 | License | Apache-2.0 / MIT |
 | Repository | <https://github.com/ntars/NovaKit> |
@@ -185,30 +185,30 @@ Tools are organised in four tiers — pure Rust, system capability, external com
 
 **Why it is worth a look**: it derives the tool list from "what is needed in the first week after installing an OS" and fixes the security boundary by tier instead of growing into an all-in-one suite.
 
-#### Ondra (空谷) · Internal beta, 3.0.0-alpha.22
+#### Ondra (空谷) · Stable release 1.0.0
 
 | | |
 |---|---|
 | What it is | A plugin-first desktop AI companion: the interface reads only plugin projections; emotion, memory and context are the three core mechanisms; all data stays on the local machine |
 | Stack | Flutter (desktop and web) · Cordis 4.1.0 (plugin framework) · dsh kernel (Node) |
-| Version | Beta `3.0.0-alpha.22` |
-| Platforms | macOS runs; Windows has a release bundle; the Android kernel boots on a device (real-device handshake pending); web builds; iOS / OHOS have generated projects only |
+| Version | Stable `1.0.0` (tag `v1.0.0`) |
+| Platforms | macOS / Windows / Android installers are listed on the Release page; web builds; iOS / OHOS have generated projects only |
 | License | Apache-2.0 / MIT |
 | Entry | <https://ai.ntars.cn/> |
 | Repository | <https://github.com/ntars/Ondra> |
 
-Three core mechanisms: emotion (a state variable with inertia), memory (an eleven-link chain) and context (frozen prefix + incremental injection + budget packing). The plugin page merges 18 bundled entries with 75 from the assembly layer into 93 entries, each of which can be toggled.
+Three core mechanisms: emotion (a state variable with inertia), memory (an eleven-link chain) and context (frozen prefix + incremental injection + budget packing). The plugin manifest currently has 18 entries; the assembly layer has 94 active ids, each of which can be toggled.
 
-**Why it is worth a look**: it breaks companionship into mechanisms that can be engineered separately, and a boot-order patch took the silent degradation of 18 plugins caused by concurrent `apply` calls from 55 entries to zero. Only one projection layer sits between the interface and the plugins, so pages never hold plugin internals.
+**Why it is worth a look**: it breaks companionship into mechanisms that can be engineered separately, and the boot-order and plugin-assembly rules follow the Ondra development manual. Only one projection layer sits between the interface and the plugins, so pages never hold plugin internals.
 
-#### Relax (悠然) · Early development
+#### Relax (悠然) · Automated cards complete, manual cards retained
 
 | | |
 |---|---|
-| What it is | A self-hosted family platform for chat, calendar, files and photos: one single-process server, Android clients, and data that never leaves the house |
-| Stack | Rust · Tauri 2 · axum · SQLite · React + TypeScript |
-| Status | Early development: the server route skeletons for authentication, sync, chat, announcements, calendar and files are in place; the business loop is unfinished |
-| Platform | Server on macOS / Linux; client on Android API 24+ |
+| What it is | A self-hosted family platform for chat, calendar, files and photos: one single-process Rust server, Flutter clients across all major platforms, and data that never leaves the house |
+| Stack | Rust · axum · SQLite · Flutter (Android / iOS / Windows / macOS / Linux / Web) |
+| Status | Automated cards complete: 348 Rust and 202 Flutter tests pass, 11 CI gates pass; release signing and real-device checks remain manual |
+| Platform | Server on macOS / Linux; clients on Android / iOS / Windows / macOS / Linux / Web |
 | License | Apache-2.0 / MIT |
 | Repository | <https://github.com/ntars/Relax> |
 
@@ -216,30 +216,30 @@ All business logic lives in Rust: the front end only renders and calls `invoke()
 
 **Why it is worth a look**: it turns "data autonomy" into five machine-checkable architectural locks rather than a privacy slogan.
 
-#### Serica (行简) · Specification frozen, implementation stops at the lexer
+#### Serica (行简) · M8, four targets compile
 
 | | |
 |---|---|
 | What it is | A programming language for multi-device sync applications: Chinese throughout, `.serica` sources, the `serica` command, native executables as output |
-| Stack | Go (seed compiler stage0) · self-hosting path · writes Mach-O directly |
-| Version | Specification v3.1 is frozen; the seed implementation stops at lexing and `check`: IR generation (M3) and code generation (M4) are unimplemented, so no executable can be produced yet |
+| Stack | Go (seed compiler stage0) · self-hosting path · LLVM IR / Rust / C / Go emitters |
+| Version | Specification v3.1 is frozen; M8 connects all four targets: conformance 199/199, stdlib 45/45, four-target 180/180, builtins 140/140, examples 10/10; gate currently has 1 failure (Python front end) |
 | Scope | 1,928 seed lines against a 5,000-line cap, with per-line attribution; the seed directory is deleted after self-hosting |
 | License | Apache-2.0 |
 | Platform | Verified on macOS arm64 only |
 | Repository | <https://github.com/ntars/Serica> |
 
-The seed compiler is designed to emit no C and to call neither LLVM nor an assembler or linker: it writes Mach-O itself. Chinese punctuation is grammar at the lexical layer rather than typography, and diagnostics report both the code-point column and the display column (`line 3, column 38 (display cell 55)`). **These are design targets, not current capability**: all that runs in the repository is the lexer and the `check` command; `ir` returns "IR generator not implemented (M3)" and `build` returns "code generator not implemented (M4)", so no executable can be produced yet, and it **cannot be used for production software**.
+The seed compiler connects three IR layers to four emitter targets (LLVM IR / Rust / C / Go), all of which can produce executables. Chinese punctuation participates in grammar at the lexical layer, and diagnostics report both the code-point column and the display column (`line 3, column 38 (display cell 55)`). **Current boundary**: `go run ./seed gate` still has one Python-front-end consistency failure, and self-hosting has not started; the project makes no release-compatibility claim.
 
 **Why it is worth a look**: it turns "Chinese is not just translated keywords" into checkable engineering constraints — a 5,000-line seed cap, a per-line attribution table, deleting the seed after self-hosting, and an output type that a single `file` command will verify — rather than a document of pure vision.
 
-#### TapMC · Skeleton stage, 0.1.0
+#### TapMC · M6–M7 in progress, 0.0.1
 
 | | |
 |---|---|
-| What it is | A Minecraft Java Edition launcher covering seven platforms: instances, mods and Java runtimes are managed separately, and the interface and process layer communicate through one JSON-RPC contract |
-| Stack | Flutter (interface) · Rust + eframe (native shell) · Java 21 (server side) |
-| Status | Skeleton stage: the path works; 84 Java tests and 21 Dart cases pass; no release |
-| Platform | Web and Android build; the other five targets are unverified |
+| What it is | A Minecraft Java Edition launcher targeting seven platforms: instances, mods and Java runtimes are managed separately, and the interface and process layer communicate through one JSON-RPC contract |
+| Stack | Flutter (interface) · Rust (18 business crates plus xtask) · Java 21 (server side) |
+| Status | M6–M7 in progress: 19 Cargo packages, 324 Rust tests, 14245 Dart lines; gate ALL PASS; real-device and release work remains |
+| Platform | Desktop core loop usable; Web and Android build; real-device coverage remains |
 | License | Apache-2.0 / MIT |
 | Repository | <https://github.com/ntars/TapMC> |
 
@@ -324,19 +324,19 @@ It covers Four Pillars, Zi Wei Dou Shu, Qi Men Dun Jia, Da Liu Ren, Liu Yao, Mei
 |---|---|---|
 | Apex | Live | The site runs and the source is public |
 | Gitrule-skill | Delivered | 68 specifications × 12 languages, CLI reports 0 issues; no versioned release, delivered from the main branch |
-| Ondra | Internal beta | `3.0.0-alpha.22`: macOS runs, Windows has a release bundle, the Android kernel boots on a device (real-device handshake pending), web builds |
+| Ondra | Stable release | `1.0.0` (tag `v1.0.0`): macOS / Windows / Android installers are listed on the Release page; web builds |
 | Wacmin | Available | Mac2Win / ExeOnMac / Win2Mac are releasable, with CLI and MCP access; AppOnWin is experimental and does not count as available |
 | Webroit | Live | The static site runs at `adb.ntars.cn`, 61 features are usable, the source is public |
 | Xael | Live | A stable version (`5.0.0`) exists and is usable |
 | Amphoreus | In development | The simulator and the book run locally; official baselines are incomplete; no pixel-level claim |
 | Flutter-IDE | Available | `0.2.0`: desktop editing, canvas drag, property panel and macOS distribution are usable |
-| NovaKit | Skeleton stage | The Tauri 2 project and the 36-tool list are in place; business code has not started |
+| NovaKit | M7 complete | `0.1.0`: CI 12/12 green, 35 openItems remain explicit, no release |
 | Chiubay | Research prototype | The in-house tensor stack and the E3 identity-loop experiment run; the other five loops remain on paper |
 | Taycho-OS | Design stage | Design documents and a placeholder repository only; no code |
-| Relax | Early development | Server route skeletons are in place; the business loop is unfinished; no APK |
-| Serica | Specification frozen | Specification v3.1 is frozen; the seed implementation stops at lexing and checking, IR and code generation are unimplemented; no release and not usable for production software |
-| TapMC | Skeleton stage | The path works; 84 Java tests and 21 Dart cases pass; no release |
-| Desop | Buildable MVP | `0.2.0`: the Python + PySide6 user-mode implementation builds and runs, 77 tests pass, Windows 11 VM acceptance 8/8 PASS; desktop widgets have configuration only and no UI, physical-machine acceptance is outstanding |
+| Relax | Automated cards complete | 348 Rust and 202 Flutter tests pass; release signing and real-device checks remain manual |
+| Serica | M8 | Four targets compile; conformance 199/199, stdlib 45/45, examples 10/10; gate currently has 1 failure; no release |
+| TapMC | M6–M7 in progress | 19 Cargo packages / 324 Rust tests / 14245 Dart lines; gate ALL PASS; no release |
+| Desop | Buildable MVP | `0.0.1`: M7 8/8 cards landed in code, 238 Rust tests; Win32 runtime acceptance pending, unsafe gate currently has 1 failure |
 
 **Why projects in the design stage still appear on the site**: the site is the studio's nameplate and shows what is being built, not only what has been finished. Stating the status clearly is enough: a visitor who reads "Design stage" or "Skeleton stage" knows there is nothing to download, which is more honest than hiding the project.
 

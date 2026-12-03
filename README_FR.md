@@ -170,13 +170,13 @@ Une spécification par fichier, indépendante et consultée à la demande. Une C
 
 **Pourquoi le regarder** : il transforme des conventions — les 20 chapitres d'un README, le nom d'un dépôt, la description et les topics — en fichiers et commandes vérifiables. L'alignement documentaire des quinze dépôts l'a pris pour unique référence.
 
-#### NovaKit · Étape de squelette
+#### NovaKit · M7 / ALL_CARDS_DONE
 
 | | |
 |---|---|
 | Ce que c'est | Les premiers outils à installer sur une machine neuve : fichiers, images, texte et petits utilitaires système dans une suite hors ligne, sans réseau ni compte |
 | Technique | Rust (edition 2024) · Tauri 2 |
-| État | Étape de squelette : le projet et la liste de 36 outils sont fixés, le code métier est en cours d'écriture, aucune version publiée |
+| État | M7 / ALL_CARDS_DONE : `cargo xtask ci` 12/12 au vert ; 35 openItems restent dans `docs/STATE.json` ; aucune version publiée |
 | Plateformes | macOS d'abord ; Windows / Linux prévus |
 | Licence | Apache-2.0 / MIT |
 | Dépôt | <https://github.com/ntars/NovaKit> |
@@ -185,14 +185,14 @@ Les outils sont organisés en quatre niveaux — Rust pur, capacité système, c
 
 **Pourquoi le regarder** : il déduit la liste des outils de « ce dont on a besoin la première semaine après l'installation » et fixe la frontière de sécurité par niveau au lieu de gonfler en suite à tout faire.
 
-#### Ondra (空谷) · Bêta interne, 3.0.0-alpha.22
+#### Ondra (空谷) · Version stable 1.0.0
 
 | | |
 |---|---|
 | Ce que c'est | Un compagnon IA de bureau entièrement à plugins : l'interface ne lit que les projections des plugins ; émotion, mémoire et contexte sont les trois mécanismes centraux ; toutes les données restent sur la machine |
 | Technique | Flutter (bureau et web) · Cordis 4.1.0 (cadre de plugins) · noyau dsh (Node) |
-| Version | Bêta `3.0.0-alpha.22` |
-| Plateformes | macOS fonctionne ; Windows dispose d'un paquet de publication ; le noyau Android démarre sur appareil (poignée de main réelle en attente) ; le web se compile ; iOS / OHOS n'ont que des projets générés |
+| Version | Stable `1.0.0` (tag `v1.0.0`) |
+| Plateformes | les installateurs macOS / Windows / Android sont listés sur la page Release ; le web se compile ; iOS / OHOS n'ont que des projets générés |
 | Licence | Apache-2.0 / MIT |
 | Entrée | <https://ai.ntars.cn/> |
 | Dépôt | <https://github.com/ntars/Ondra> |
@@ -201,14 +201,14 @@ Trois mécanismes centraux : l'émotion (une variable d'état avec inertie), la 
 
 **Pourquoi le regarder** : il décompose la compagnie en mécanismes isolément industrialisables, et un correctif d'ordre de démarrage a ramené de 55 à zéro les dégradations silencieuses de 18 plugins dues à des `apply` concurrents. Une seule couche de projection sépare l'interface des plugins, les pages ne détiennent jamais l'état interne d'un plugin.
 
-#### Relax (悠然) · Développement précoce
+#### Relax (悠然) · Cartes auto terminées, cartes manuelles conservées
 
 | | |
 |---|---|
-| Ce que c'est | Une plateforme familiale auto-hébergée : discussion, agenda, fichiers et photos ; un seul serveur mono-processus, des clients Android, des données qui ne quittent pas la maison |
-| Technique | Rust · Tauri 2 · axum · SQLite · React + TypeScript |
-| État | Développement précoce : les squelettes de routes serveur (authentification, synchronisation, discussion, annonces, agenda, fichiers) sont en place ; la boucle métier n'est pas terminée |
-| Plateformes | Serveur sous macOS / Linux ; client Android API 24+ |
+| Ce que c'est | Une plateforme familiale auto-hébergée : discussion, agenda, fichiers et photos ; un serveur Rust mono-processus, des clients Flutter toutes plateformes, des données qui ne quittent pas la maison |
+| Technique | Rust · axum · SQLite · Flutter (Android / iOS / Windows / macOS / Linux / Web) |
+| État | Cartes auto terminées : 348 tests Rust et 202 tests Flutter passent, 11 portes CI PASS ; signature et vérification sur appareil restent manuelles (E3) |
+| Plateformes | Serveur macOS / Linux ; clients Android / iOS / Windows / macOS / Linux / Web |
 | Licence | Apache-2.0 / MIT |
 | Dépôt | <https://github.com/ntars/Relax> |
 
@@ -216,30 +216,30 @@ Toute la logique métier vit en Rust : le front ne fait que rendre et appeler `i
 
 **Pourquoi le regarder** : il transforme « la souveraineté des données » en cinq verrous architecturaux vérifiables par machine, et non en slogan de confidentialité.
 
-#### Serica (行简) · Spécification gelée, implémentation arrêtée au lexer
+#### Serica (行简) · M8, quatre cibles compilent
 
 | | |
 |---|---|
 | Ce que c'est | Un langage de programmation pour applications synchronisées multi-appareils : tout en chinois, sources `.serica`, commande `serica`, exécutables natifs en sortie |
-| Technique | Go (compilateur d'amorce stage0) · voie d'auto-hébergement · écrit directement le Mach-O |
-| Version | Spécification v3.1 gelée ; l'implémentation d'amorce s'arrête au lexer et à `check` : la génération d'IR (M3) et de code (M4) n'est pas implémentée, aucun exécutable ne peut encore être produit |
-| Ampleur | 1 928 lignes d'amorce pour un plafond de 5 000, avec table d'attribution ligne par ligne ; le dossier d'amorce est supprimé après l'auto-hébergement |
+| Technique | Go (compilateur d'amorce stage0) · voie d'auto-hébergement · cibles LLVM IR / Rust / C / Go |
+| Version | Spécification v3.1 gelée ; M8 connecte LLVM IR / Rust / C / Go, tous capables de produire un exécutable ; `gate` a 1 échec (front-end Python) |
+| Ampleur | `seed/` : 40562 lignes Go (36 `func Test`) et 596 lignes de modèle C ; auto-hébergement non démarré |
 | Licence | Apache-2.0 |
 | Plateformes | Vérifié sur macOS arm64 uniquement |
 | Dépôt | <https://github.com/ntars/Serica> |
 
-Par conception, le compilateur d'amorce n'émet pas de C et n'appelle ni LLVM, ni assembleur, ni éditeur de liens : il écrit lui-même le Mach-O. La ponctuation chinoise relève de la grammaire au niveau lexical, pas de la typographie ; les diagnostics donnent la colonne en points de code et la colonne affichée (`ligne 3, colonne 38 (cellule 55)`). **Ce sont des objectifs de conception, pas les capacités actuelles** : seuls le lexer et la commande `check` fonctionnent ; `ir` renvoie « générateur d'IR non implémenté (M3) » et `build` « générateur de code non implémenté (M4) », donc aucun exécutable ne peut être produit et le langage **ne permet pas d'écrire un logiciel de production**.
+Le compilateur d'amorce relie trois couches d'IR à quatre cibles (LLVM IR / Rust / C / Go), toutes capables de produire un exécutable. La ponctuation chinoise relève de la grammaire au niveau lexical ; les diagnostics donnent la colonne en points de code et la colonne affichée (`ligne 3, colonne 38 (cellule 55)`). **Limite actuelle** : `go run ./seed gate` a un échec de cohérence sur le front-end Python et l'auto-hébergement n'a pas démarré.
 
 **Pourquoi le regarder** : il fait de « le chinois n'est pas qu'une traduction de mots-clés » des contraintes vérifiables — plafond de 5 000 lignes, table d'attribution ligne par ligne, suppression de l'amorce après auto-hébergement, type de sortie qu'une seule commande `file` confirmera — plutôt qu'un document de pure vision.
 
-#### TapMC · Étape de squelette, 0.1.0
+#### TapMC · M6–M7 en cours, 0.0.1
 
 | | |
 |---|---|
 | Ce que c'est | Un lanceur Minecraft Java Edition visant sept plateformes : instances, mods et runtimes Java gérés séparément, interface et couche de processus séparées par un seul contrat JSON-RPC |
-| Technique | Flutter (interface) · Rust + eframe (enveloppe native) · Java 21 (côté serveur) |
-| État | Étape de squelette : la chaîne fonctionne ; 84 tests Java et 21 cas Dart passent ; aucune version publiée |
-| Plateformes | Web et Android compilent ; les cinq autres cibles ne sont pas vérifiées |
+| Technique | Flutter (interface) · Rust (18 crates métier + xtask) · Java 21 (côté serveur) |
+| État | M6–M7 en cours : 19 paquets Cargo, 324 tests Rust, 14245 lignes Dart ; gate ALL PASS ; appareil réel et publication en attente |
+| Plateformes | Boucle desktop utilisable ; Web et Android compilent ; couverture sur appareil réel en attente |
 | Licence | Apache-2.0 / MIT |
 | Dépôt | <https://github.com/ntars/TapMC> |
 
@@ -324,18 +324,18 @@ Il couvre les Quatre Piliers, Zi Wei Dou Shu, Qi Men Dun Jia, Da Liu Ren, Liu Ya
 |---|---|---|
 | Apex | En ligne | Le site tourne et la source est publique |
 | Gitrule-skill | Livré | 68 spécifications × 12 langues, la CLI ne signale aucun problème ; pas de version publiée, livraison depuis la branche principale |
-| Ondra | Bêta interne | `3.0.0-alpha.22` : macOS fonctionne, Windows a un paquet de publication, le noyau Android démarre sur appareil (poignée de main en attente), le web se compile |
+| Ondra | Version stable | `1.0.0` (tag `v1.0.0`) : installateurs macOS / Windows / Android sur la page Release, le web se compile |
 | Wacmin | Disponible | Mac2Win / ExeOnMac / Win2Mac sont livrables, avec accès CLI et MCP ; AppOnWin est expérimental et ne compte pas comme disponible |
 | Webroit | En ligne | Le site statique tourne sur `adb.ntars.cn`, 61 fonctions utilisables, source publique |
 | Xael | En ligne | Une version stable (`5.0.0`) existe et est utilisable |
 | Amphoreus | En développement | Simulateur et livre fonctionnent en local ; références officielles incomplètes, aucune revendication au pixel près |
 | Flutter-IDE | Disponible | `0.2.0` : édition de bureau, glisser sur canevas, panneau de propriétés et distribution macOS utilisables |
-| NovaKit | Étape de squelette | Le projet Tauri 2 et la liste de 36 outils sont en place ; le code métier n'a pas commencé |
+| NovaKit | M7 terminé | `0.1.0` : CI 12/12 au vert, 35 openItems explicitement conservés, aucune version publiée |
 | Chiubay | Prototype de recherche | La pile de tenseurs maison et l'expérience E3 fonctionnent ; les cinq autres boucles restent sur le papier |
 | Taycho-OS | Stade de conception | Documents de conception et dépôt espace réservé uniquement ; aucun code |
-| Relax | Développement précoce | Squelettes de routes serveur en place ; boucle métier inachevée ; pas d'APK |
-| Serica | Spécification gelée | Spécification v3.1 gelée ; l'implémentation d'amorce s'arrête au lexer et au contrôle, génération d'IR et de code non implémentées ; aucune version, inutilisable pour un logiciel de production |
-| TapMC | Étape de squelette | La chaîne fonctionne ; 84 tests Java et 21 cas Dart passent ; aucune version publiée |
+| Relax | Cartes auto terminées | 348 tests Rust / 202 Flutter ; signature et appareil réel restent manuelles |
+| Serica | M8 | Quatre cibles compilent ; conformité 199/199, stdlib 45/45, exemples 10/10 ; gate a 1 échec, aucune version |
+| TapMC | M6–M7 en cours | 19 paquets Cargo / 324 tests Rust / 14245 lignes Dart ; gate ALL PASS ; aucune version |
 | Desop | MVP constructible | `0.2.0` : l'implémentation Python + PySide6 en mode utilisateur se construit et s'exécute, 77 tests passent, acceptation sur VM Windows 11 8/8 PASS ; acceptation sur machine physique non faite; les widgets de bureau n'ont qu'une option de configuration, sans interface |
 
 **Pourquoi les projets au stade de conception figurent quand même** : le site est l'enseigne du studio et montre ce qui se construit, pas seulement ce qui est terminé. Indiquer clairement l'état suffit : un visiteur qui lit « stade de conception » ou « étape de squelette » sait qu'il n'y a rien à télécharger, ce qui est plus honnête que de le cacher.

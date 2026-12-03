@@ -174,13 +174,13 @@ The official site of Ntarstudio — and the index to fifteen projects.
 
 **为什么值得看**：它把「README 写哪 20 章、仓库怎么命名、简介与话题怎么设」这类口头约定变成可校验的文件与命令。本次十五个仓库的文档对齐即以它为唯一基准。
 
-#### NovaKit · 骨架阶段
+#### NovaKit · M7 完成
 
 | | |
 |---|---|
 | 是什么 | 装完系统只装这一套的离线桌面工具箱：文件、图片、文本与系统小工具，不联网、不要账号 |
 | 技术 | Rust（edition 2024）· Tauri 2 |
-| 状态 | 骨架阶段：工程与 36 个工具的清单已定，业务代码在搭建，无发行版 |
+| 状态 | M7 / ALL_CARDS_DONE：`cargo xtask ci` 12/12 全绿；`docs/STATE.json` 仍列 35 条 openItems，无发行版 |
 | 平台 | 首发 macOS，Windows / Linux 计划中 |
 | 许可 | Apache-2.0 / MIT |
 | 仓库 | <https://github.com/ntars/NovaKit> |
@@ -189,30 +189,30 @@ The official site of Ntarstudio — and the index to fifteen projects.
 
 **为什么值得看**：它用「装完系统第一周会用到什么」反推工具清单，并用分层把安全边界写死，而不是堆成全能软件。
 
-#### 空谷 Ondra · 产品内测中 3.0.0-alpha.22
+#### 空谷 Ondra · 正式版 1.0.0
 
 | | |
 |---|---|
 | 是什么 | 全插件式桌面 AI 陪伴体：界面只读插件投影，情绪、记忆、上下文是三个核心机制，数据全留本机 |
 | 技术 | Flutter（桌面与 Web）· Cordis 4.1.0（插件框架）· dsh 内核（Node） |
-| 版本 | 内测 `3.0.0-alpha.22` |
-| 平台 | macOS 可运行、Windows 有发布包、Android 内核已上机（待真机握手）、Web 可构建；iOS / OHOS 仅有工程 |
+| 版本 | 正式版 `1.0.0`（tag `v1.0.0`） |
+| 平台 | macOS / Windows / Android 正式版安装包在 Release 页；Web 可构建；iOS / OHOS 仅有工程 |
 | 许可 | Apache-2.0 / MIT |
 | 入口 | <https://ai.ntars.cn/> |
 | 仓库 | <https://github.com/ntars/Ondra> |
 
-三个核心机制：情绪（带惯性的状态量）、记忆（11 环链路）、上下文（冻结前缀 + 增量注入 + 预算装箱）。插件页把随包 18 条与装配层 75 条合并成 93 条，可逐条开关。
+三个核心机制：情绪（带惯性的状态量）、记忆（11 环链路）、上下文（冻结前缀 + 增量注入 + 预算装箱）。插件清单当前 18 条；装配层 active id 当前 94 个，可逐条开关。
 
-**为什么值得看**：它把「陪伴」拆成可分别工程化的机制，并用一个启动时序补丁把并发 apply 造成的 18 个插件静默降级从 55 条修到 0 条；界面与插件之间只有投影一层，页面不持有插件内部状态。
+**为什么值得看**：它把「陪伴」拆成可分别工程化的机制，启动时序与插件装配口径以《Ondra-引擎开发手册》为准；界面与插件之间只有投影一层，页面不持有插件内部状态。
 
-#### 悠然 Relax · 早期开发
+#### 悠然 Relax · 自动卡完成，人工卡保留
 
 | | |
 |---|---|
-| 是什么 | 家庭自托管的通讯、日程、文件与相册平台：单机单进程服务端，Android 客户端访问，数据不出家门 |
-| 技术 | Rust · Tauri 2 · axum · SQLite · React + TypeScript |
-| 状态 | 早期开发：服务端鉴权、同步、聊天、公告、日程、文件等路由骨架已落地，业务闭环未完成 |
-| 平台 | 服务端 macOS / Linux，客户端 Android API 24+ |
+| 是什么 | 家庭自托管的通讯、日程、文件与相册平台：单机单进程 Rust 服务端，Flutter 全端客户端访问，数据不出家门 |
+| 技术 | Rust · axum · SQLite · Flutter（Android / iOS / Windows / macOS / Linux / Web） |
+| 状态 | 自动卡完成：Rust 348 / Flutter 202 测试通过，`cargo xtask ci` 11 项 PASS；release 签名与真机验收属 E3 人工环节 |
+| 平台 | 服务端 macOS / Linux；客户端 Android / iOS / Windows / macOS / Linux / Web |
 | 许可 | Apache-2.0 / MIT |
 | 仓库 | <https://github.com/ntars/Relax> |
 
@@ -220,30 +220,30 @@ The official site of Ntarstudio — and the index to fifteen projects.
 
 **为什么值得看**：它把「数据自主」落成五道可机检的架构锁，而不是一句隐私口号。
 
-#### 行简 Serica · 规格冻结，实现止于词法
+#### 行简 Serica · M8，四目标可编译
 
 | | |
 |---|---|
 | 是什么 | 面向多端同步应用的编程语言：全中文表达，源码扩展名 `.serica`，命令行入口 `serica`，产物是原生可执行文件 |
-| 技术 | Go（种子编译器 stage0）· 自举路线 · 直接写出 Mach-O |
-| 版本 | 规格 v3.1 已冻结；种子实现止于词法分析与检查，IR 生成（M3）与代码生成（M4）未实现，尚不能产出可执行文件 |
-| 规模 | 种子 1928 行，上限 5000 行，逐行归因，自举后整目录删除 |
+| 技术 | Go（种子编译器 stage0）· 自举路线 · LLVM IR / Rust / C / Go 四目标 |
+| 版本 | 规格 v3.1 冻结；M8 四目标已接通：一致性 199/199、标准库 45/45、四目标 180/180、内置名 140/140、示例 10/10；gate 当前 1 项失败（Python 前端） |
+| 规模 | `seed/` 当前 40562 行 Go（36 个 `func Test`），另 596 行 C 运行时模板；自举未开始 |
 | 许可 | Apache-2.0 |
 | 平台 | 已验证 macOS arm64，其余平台未验 |
 | 仓库 | <https://github.com/ntars/Serica> |
 
-设计上，种子编译器不生成 C、不调用 LLVM、汇编器或链接器，而是直接写出 Mach-O；中文标点在词法层是语法而不是排版，诊断同时给出码位列与显示列（`第 3 行第 38 列（显示第 55 格）`）。**这些是设计目标，不是当前能力**：仓库中可运行的只有词法分析与 `check` 命令，`ir` 返回「IR 生成器尚未实现（M3）」，`build` 返回「代码生成器尚未实现（M4）」，因此还产不出任何可执行文件，也**不能用来写生产软件**。
+设计上，种子编译器以三层 IR 衔接现成后端，LLVM IR / Rust / C / Go 四目标均可产出可执行文件；中文标点在词法层参与语法，诊断同时给出码位列与显示列。**当前边界**：gate 仍有 1 项 Python 前端失败，自举未开始，不承诺版本兼容。
 
 **为什么值得看**：它把「中文不只是关键字翻译」写成可复核的工程约束——5000 行种子上限、逐行归因表、自举后删除种子，以及用一条 `file` 验收产物类型——而不是一份只谈愿景的文档。
 
-#### TapMC · 骨架阶段 0.1.0
+#### TapMC · M7 部分完成 0.0.1
 
 | | |
 |---|---|
-| 是什么 | 七端可用的《我的世界》Java 版启动器：实例、模组与 Java 运行时各自管理，界面与进程通过一份 JSON-RPC 协议分离 |
-| 技术 | Flutter（七端界面）· Rust + eframe（原生外壳）· Java 21（服务端） |
-| 状态 | 骨架阶段：链路已通，Java 侧 84 个测试、Dart 侧 21 个用例通过；无发行版 |
-| 平台 | Web 与 Android 构建通过，其余五端待验 |
+| 是什么 | 面向七端的《我的世界》Java 版启动器：实例、模组与 Java 运行时各自管理，界面与进程通过一份 JSON-RPC 协议分离 |
+| 技术 | Flutter（七端界面）· Rust（18 个业务 crate + xtask）· Java 21（服务端） |
+| 状态 | M6–M7 推进中：19 个 Cargo package、28827 行 Rust / 324 单测、14245 行 Dart；门禁 ALL PASS；真机与发布待环境 |
+| 平台 | 桌面核心闭环可用；Web 与 Android 可构建，真机覆盖待验 |
 | 许可 | Apache-2.0 / MIT |
 | 仓库 | <https://github.com/ntars/TapMC> |
 
@@ -328,19 +328,19 @@ The official site of Ntarstudio — and the index to fifteen projects.
 |---|---|---|
 | Apex | 已上线 | 站点在跑，源码公开 |
 | Gitrule-skill | 已交付 | 68 篇规范 × 12 种语言，CLI 校验 0 问题；不设发行版号，按主干交付 |
-| Ondra | 产品内测中 | `3.0.0-alpha.22`：macOS 可运行，Windows 有发布包，Android 内核已上机待真机握手，Web 可构建 |
+| Ondra | 已发布正式版 | `1.0.0`（tag `v1.0.0`）：macOS / Windows / Android 安装包在 Release 页，Web 可构建 |
 | Wacmin | 可用 | Mac2Win / ExeOnMac / Win2Mac 三项可发布，含 CLI 与 MCP 接入；AppOnWin 为实验性，不计入可用 |
 | Webroit | 已上线 | 静态站点在 `adb.ntars.cn` 运行，61 项功能可用，源码公开 |
 | Xael | 产品已上线 | 有正式版本（`5.0.0`），可下载可用 |
 | Amphoreus | 开发中 | 模拟器与书册可本地运行，官方基准未齐，未宣称逐像素一致 |
 | Flutter-IDE | 可用 | `0.2.0`：桌面端编辑、画布拖拽、属性面板与 macOS 分发包可用 |
-| NovaKit | 骨架阶段 | Tauri 2 工程与 36 个工具清单就位，业务代码未开始 |
+| NovaKit | M7 完成 | `0.1.0`：CI 12/12 全绿，35 条 openItems 仍显式保留，无发行版 |
 | Chiubay | 研究原型 | 自研张量栈与 E3 认同环实验可运行，其余五环仍在纸面 |
 | Taycho-OS | 设计阶段 | 仅有设计文档与占位仓库，尚无代码 |
-| 悠然 Relax | 早期开发 | 服务端路由骨架已落地，业务闭环未完成，无 APK |
-| 行简 Serica | 规格冻结 | 语言规格 v3.1 已冻结；种子实现只到词法分析与检查，IR 与代码生成未实现；无发行版，不能写生产软件 |
-| TapMC | 骨架阶段 | 链路已通，Java 侧 84 个测试与 Dart 侧 21 个用例通过，无发行版 |
-| Desop | 可构建 MVP | `0.2.0`：Python + PySide6 用户态实现可构建运行，77 个测试通过，Windows 11 虚拟机验收 8/8 PASS；桌面小组件仅有配置项、界面未实现，物理机验收未完成 |
+| 悠然 Relax | 自动卡完成 | Rust 348 / Flutter 202 测试通过；release 签名与真机验收为 E3 人工项 |
+| 行简 Serica | M8 | 四目标可编译；一致性 199/199、标准库 45/45、示例 10/10；gate 当前 1 项失败，无发行版 |
+| TapMC | M6–M7 推进中 | 19 个 Cargo package / 324 个 Rust 单测 / 14245 行 Dart；门禁 ALL PASS；无发行版 |
+| Desop | 可构建 MVP | `0.0.1`：M7 8/8 卡代码落地，238 个 Rust 单测；Win32 运行期待实机验收，unsafe 门禁当前 1 项失败 |
 
 **为什么设计阶段的项目也进官网卡片**：官网是工作室的门牌，展示的是「在做什么」，不只是「已经做成了什么」。状态标注清楚即可，访客看到「设计阶段」「骨架阶段」就知道点进去没有可下载内容——这比藏着不展示更诚实。
 
